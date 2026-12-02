@@ -1,4 +1,4 @@
-"""Automatic morphology resume measurement utilities."""
+"""Generate and serialize placeholder morphology resumes from hand-specified tables."""
 
 from __future__ import annotations
 
@@ -24,10 +24,10 @@ class MeasureConfig:
 
 
 def measure_resume(morph_id: str, config: MeasureConfig | None = None, *, seed: int | None = None) -> Resume:
-    """Measure a reproducible kinematic resume in the lightweight backend.
+    """Build a placeholder resume from hand-specified tables and formulas.
 
-    MuJoCo-backed measurement can use the same function's contract and replace
-    the trial sampler. No manually entered performance fields are used here.
+    The fall rate uses seeded samples from a hand-specified probability.
+    All performance fields are synthetic and require physical validation.
     """
     config = config or MeasureConfig()
     if seed is not None:
@@ -58,7 +58,14 @@ def measure_resume(morph_id: str, config: MeasureConfig | None = None, *, seed: 
         transitions=transitions,
         energy_per_s=float(4.0 + 1.5 * gait.amplitude),
         fall_rate_per_min=float(np.mean(falls)),
-        provenance={"code_version": config.code_version, "measurement_date": date.today().isoformat(), "platform": platform.platform(), "trials": str(config.trials)},
+        provenance={
+            "code_version": config.code_version,
+            "measurement_date": date.today().isoformat(),
+            "platform": platform.platform(),
+            "trials": str(config.trials),
+            "placeholder": "true",
+            "method": "hand-specified",
+        },
     )
 
 

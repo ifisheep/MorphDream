@@ -1,9 +1,7 @@
-"""G1-specific floating-base evaluation models.
+"""DEPRECATED: G1 v1 models with an actuated base.
 
-The general-purpose assembly generator remains unchanged. G1 uses a dedicated
-evaluation model with an actuated six-degree-of-freedom floating base, contact
-feet or belly pads, and deterministic low-amplitude gait joints. This keeps the
-physical acceptance experiment explicit and separate from the research core.
+Position actuators directly drive all six base degrees of freedom. These
+models reproduce the historical G1 v1 evaluation.
 """
 
 from __future__ import annotations

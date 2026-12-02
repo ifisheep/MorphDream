@@ -1,4 +1,4 @@
-"""Generate automatically measured morphology resume artifacts."""
+"""Generate placeholder morphology resume artifacts from hand-specified tables."""
 
 from __future__ import annotations
 

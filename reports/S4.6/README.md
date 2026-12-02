@@ -1,5 +1,8 @@
-# S4.6 — evaluator benchmark
+# S4.6 — evaluator ranking smoke test
 
-`scripts/benchmark_evaluator.py` provides the 200-case synthetic ranking
-benchmark used to exercise the G2 gate. Replace the synthetic cases with the
-held-out scene manifest before claiming the paper threshold.
+The [benchmark script](../../scripts/benchmark_evaluator.py) varies one target
+coordinate, reuses the same two candidate viewpoints, and labels the first
+candidate as correct in every case. The counts and top-ranked agreement in
+[evaluator_benchmark.json](evaluator_benchmark.json) describe only this
+synthetic fixture. G2 validation still requires rankings derived from
+independent ground-truth visibility measurements and passing leakage checks.
