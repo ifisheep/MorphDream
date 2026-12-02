@@ -56,4 +56,21 @@ forbidden_modules = ["morphdream.sim", "mujoco", "mujoco_warp"]
 name = "core is dependency-free within morphdream"
 type = "forbidden"
 source_modules = ["morphdream.core"]
-forbidden_modules = ["morphdream"]
+# List the sibling packages explicitly: import-linter does not treat the
+# root package "morphdream" as forbidding morphdream.core's siblings.
+forbidden_modules = [
+    "morphdream.baselines",
+    "morphdream.body",
+    "morphdream.decision",
+    "morphdream.design",
+    "morphdream.eval",
+    "morphdream.g1",
+    "morphdream.imagination",
+    "morphdream.memory",
+    "morphdream.perception",
+    "morphdream.reasoning",
+    "morphdream.resume",
+    "morphdream.robot",
+    "morphdream.sim",
+    "morphdream.viz",
+]

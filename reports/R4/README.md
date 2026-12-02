@@ -37,3 +37,24 @@ The changed checks were exercised against deliberately broken fixtures.
 ## Open question
 
 The runtime force and mocap assertions remain skipped until the v2 runner supplies its MuJoCo model and data objects.
+
+## Follow-up: core import contract
+
+Review found that the core contract did not enforce anything. With
+`forbidden_modules = ["morphdream"]`, a temporary `morphdream/core/_probe_robot.py`
+containing `import morphdream.robot` still reported the contract as kept.
+import-linter does not treat the root package as forbidding the siblings of
+`morphdream.core`.
+
+The contract now lists every other `morphdream` subpackage explicitly.
+`tests/leakage/test_import_contracts.py` checks that this list equals the set of
+subpackages, so a new package fails the suite until it is added to the contract.
+
+Mutation results with the fix:
+
+- `morphdream/core/_probe_robot.py` with `import morphdream.robot`: the core
+  contract reports `BROKEN` and `lint-imports` exits with status 1.
+- `morphdream/core/_probe_self.py` with `from morphdream.core import types`:
+  both contracts stay kept (imports inside core remain allowed).
+- A new empty package `morphdream/_probe_pkg/`: `test_import_contracts.py` fails
+  until the package is listed.
