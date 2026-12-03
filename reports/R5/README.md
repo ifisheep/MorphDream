@@ -33,3 +33,18 @@ résumés matched their pre-R5 output after excluding those two keys.
 Physics trials are still needed to populate measured résumés. G2 ranking
 agreement needs independent visibility labels, and E1 needs observed target
 discoveries for comparison with the fixed-morphology baseline.
+
+## Follow-up: known gaps in the stage table
+
+Review added three facts that the first version left out:
+
+- S3: `SceneMemory.add_object` is public. The decision loop and the experiment
+  runner use it to write the target's true position before any observation.
+- S4: morphology-level candidates carry no viewpoint. Tier-0 ray casting then
+  starts from the identity pose, so every morphology gets the same visibility
+  score.
+- S2: transition times in the résumés come from a formula on the difference
+  in morphology-name length.
+
+These are documentation changes only. The fixes are planned in research plan
+v2 (tasks B1, B2 and B4).
